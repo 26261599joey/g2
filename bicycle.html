@@ -24,10 +24,16 @@
 
   <main>
     <!-- 負責人：楊竣翔 -->
-    <section class="hero">
-      <p class="eyebrow">展區二</p>
-      <h1>老鐵馬的記憶</h1>
-      <p class="lead">在機車和汽車還不普遍的年代，一台腳踏車就是一家人的「交通車」。上班、送貨、載小孩上學，都靠它。</p>
+    <section class="hero bicycle-hero">
+      <div class="bicycle-hero-text">
+        <p class="eyebrow">展區二</p>
+        <h1>老鐵馬的記憶</h1>
+        <p class="lead">在機車和汽車還不普遍的年代，一台腳踏車就是一家人的「交通車」。上班、送貨、載小孩上學，都靠它。</p>
+      </div>
+      <figure class="bicycle-hero-image">
+        <img src="images/rudge-bike-ad.jpg" alt="穿洋裝戴帽的女子扶著一台老式高輪腳踏車">
+        <figcaption>1945 年以前在臺灣刊登的進口腳踏車廣告。【授權待確認】</figcaption>
+      </figure>
     </section>
 
     <section>
@@ -55,13 +61,21 @@
             <circle cx="160" cy="235" r="80"/><circle cx="160" cy="235" r="8" fill="#2b2b2b"/>
             <circle cx="530" cy="235" r="80"/><circle cx="530" cy="235" r="8" fill="#2b2b2b"/>
             <path d="M160 235 L215 95"/>
-            <path d="M200 130 L380 140 L330 235 Z"/>
-            <path d="M380 140 L530 235 L330 235"/>
-            <path d="M370 140 L360 110"/><path d="M335 105 L395 105" stroke-width="10"/>
-            <path d="M215 95 L190 90 M215 95 L255 85 L275 92"/>
-            <path d="M430 150 L560 150 L560 165 L430 165 Z" fill="#7a5a3a" stroke-width="5"/>
-            <path d="M440 165 L520 235 M550 165 L530 235" stroke-width="5"/>
+            <path d="M215 95 L375 145 L330 235 Z"/>
+            <path d="M375 145 L530 235 L330 235"/>
+            <path d="M375 145 L405 100"/>
+            <path d="M405 100 L430 235"/>
+            <path d="M385 100 L420 100"/>
+            <path d="M205 95 L185 88 M205 95 L250 82 L272 91"/>
+            <path d="M335 105 L395 105" stroke-width="10"/>
+            <path d="M425 160 L570 160 L570 174 L425 174 Z" stroke-width="5"/>
+            <path d="M438 174 L445 235 M555 174 L530 235"/>
+            <path d="M425 160 L420 135 M570 160 L575 135"/>
+            <path d="M420 135 L575 135" stroke-width="5"/>
+            <path d="M438 174 L438 154 M555 174 L555 154" stroke-width="4"/>
             <circle cx="330" cy="235" r="20" stroke-width="5"/>
+            <path d="M330 235 L355 255 M330 235 L305 215" stroke-width="5"/>
+            <path d="M316 227 A30 30 0 0 1 344 243" stroke-width="3"/>
           </g>
           <g stroke="#2b2b2b" stroke-width="2" fill="none" opacity="0.5">
             <path d="M160 155 V315 M80 235 H240 M103 178 L217 292 M217 178 L103 292"/>
@@ -71,7 +85,7 @@
           <text x="560" y="220" font-size="14" text-anchor="middle" fill="#2b2b2b">車牌</text>
           <circle cx="225" cy="105" r="9" fill="#c9a227"/>
           <path d="M165 150 L190 160 L190 175 L165 175 Z" fill="#e0c060" stroke="#2b2b2b" stroke-width="3"/>
-            <g class="hotspot" data-part="rack" tabindex="0" role="button" aria-label="後座鐵架"><circle cx="470" cy="150" r="15"/></g>
+            <g class="hotspot" data-part="rack" tabindex="0" role="button" aria-label="後座鐵架"><circle cx="500" cy="160" r="15"/></g>
             <g class="hotspot" data-part="plate" tabindex="0" role="button" aria-label="車牌"><circle cx="560" cy="215" r="15"/></g>
             <g class="hotspot" data-part="bell" tabindex="0" role="button" aria-label="鈴鐺"><circle cx="225" cy="105" r="15"/></g>
             <g class="hotspot" data-part="lamp" tabindex="0" role="button" aria-label="車燈"><circle cx="175" cy="160" r="15"/></g>
@@ -89,6 +103,8 @@
           <div><h3>以前</h3><p id="part-old"></p></div>
           <div><h3>現在</h3><p id="part-now"></p></div>
         </div>
+        <button class="btn bell-sound-btn" id="bell-sound-btn" type="button" hidden>播放腳踏車鈴聲</button>
+        <p id="bell-sound-msg" aria-live="polite"></p>
         <p class="note">老腳踏車線稿為程式繪製的示意圖。最好的展品是長輩家裡的真鐵馬，請組員拍照替換（見下方待補）。</p>
       </div>
       <span id="part-rack" hidden data-name="後座鐵架" data-old="長方形的鐵板，載米、載貨、載弟妹都靠它。" data-now="多半換成購物籃或輕巧的行李架。"></span>

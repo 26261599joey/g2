@@ -55,18 +55,59 @@ var bike = document.querySelector('.bike-wrap');
 if (bike) {
   var partBtns = bike.querySelectorAll('.part-btn');
   var hotspots = bike.querySelectorAll('.hotspot');
+  var bellSoundBtn = document.getElementById('bell-sound-btn');
+  var bellSoundMsg = document.getElementById('bell-sound-msg');
+  var bellAudioContext;
+  function playBell() {
+    var AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContextClass) {
+      bellSoundMsg.textContent = '這個瀏覽器無法播放鈴聲，請改用較新的瀏覽器。';
+      return;
+    }
+    bellAudioContext = bellAudioContext || new AudioContextClass();
+    if (bellAudioContext.state === 'suspended') {
+      bellAudioContext.resume();
+    }
+    var now = bellAudioContext.currentTime;
+    [1180, 1520, 2260].forEach(function (frequency, index) {
+      var oscillator = bellAudioContext.createOscillator();
+      var gain = bellAudioContext.createGain();
+      oscillator.type = 'sine';
+      oscillator.frequency.setValueAtTime(frequency, now);
+      oscillator.frequency.exponentialRampToValueAtTime(frequency * 0.995, now + 0.7);
+      gain.gain.setValueAtTime(index === 0 ? 0.22 : 0.12, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.8);
+      oscillator.connect(gain);
+      gain.connect(bellAudioContext.destination);
+      oscillator.start(now);
+      oscillator.stop(now + 0.82);
+    });
+    bellSoundMsg.textContent = '叮鈴！';
+  }
   function showPart(id) {
     var src = document.getElementById('part-' + id);
     document.getElementById('part-title').textContent = src.dataset.name;
     document.getElementById('part-old').textContent = src.dataset.old;
     document.getElementById('part-now').textContent = src.dataset.now;
+    bellSoundBtn.hidden = id !== 'bell';
+    bellSoundMsg.textContent = '';
     partBtns.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.part === id ? 'true' : 'false'); });
     hotspots.forEach(function (h) { h.classList.toggle('is-active', h.dataset.part === id); });
   }
   partBtns.forEach(function (b) { b.addEventListener('click', function () { showPart(b.dataset.part); }); });
+  bellSoundBtn.addEventListener('click', playBell);
   hotspots.forEach(function (h) {
-    h.addEventListener('click', function () { showPart(h.dataset.part); });
-    h.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); showPart(h.dataset.part); } });
+    h.addEventListener('click', function () {
+      showPart(h.dataset.part);
+      if (h.dataset.part === 'bell') playBell();
+    });
+    h.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        showPart(h.dataset.part);
+        if (h.dataset.part === 'bell') playBell();
+      }
+    });
   });
   showPart(partBtns[0].dataset.part);
 }
